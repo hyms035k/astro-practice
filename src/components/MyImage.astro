@@ -1,0 +1,15 @@
+---
+import { Image } from "astro:assets";
+
+// src/img/ 配下の画像をすべて自動でリストアップする
+const images = import.meta.glob("/src/img/*.{jpeg,jpg,png,gif,webp}");
+
+const { src, alt, ...attrs } = Astro.props;
+const imagePath = `/src/img/${src}`;
+
+if (!images[imagePath]) {
+  throw new Error(`画像が見つかりません: ${imagePath}`);
+}
+---
+
+<Image src={images[imagePath]()} alt={alt} {...attrs} />

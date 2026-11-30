@@ -4,6 +4,7 @@ import { SITE_TITLE } from "../consts";
 
 import ServiceCard from "../components/ServiceCard.astro";
 import NewsItem from "../components/NewsItem.astro";
+import MyImage from "../components/MyImage.astro";
 
 
 // ここはサーバー側で動くJavaScriptを書くエリア（フロントマター）
@@ -55,6 +56,26 @@ const services = [
       "組立や検査に用いる治具、設備の補修部品を製作します。使用環境や取り付け方法を伺い、仕様を確認します。",
     detail: "位置決め治具・設備用部品",
   },
+];
+
+// 事業内容のデータ
+const company = [
+  {
+    title: "会社名",
+    description: SITE_TITLE
+  },
+  {
+    title: "所在地",
+    description: "埼玉県川口市"
+  },
+  {
+    title: "事業内容",
+    description: "金属部品の切削加工<br>試作・小ロット部品、治具の製作"
+  },
+  {
+    title: "営業時間",
+    description: "平日 9:00〜17:00<br>土曜・日曜・祝日休業"
+  }
 ];
 
 ---
@@ -141,32 +162,16 @@ const services = [
 				<div class="about-lower">
 					<figure>
 						<div class="about-photo">
-							<img
-								src={latheImg.src}
-								alt="工場内の金属加工用旋盤"
-								width="1000"
-								height="1500"
-								loading="lazy"
-							/>
+							<MyImage src="lathe.jpg" alt="工場内の金属加工用旋盤" width="1000" height="1500" loading="lazy" />
 						</div>
 					</figure>
 					<dl>
+						{company.map((company) => (
 						<div class="company-row">
-							<dt>会社名</dt>
-							<dd>{siteTitle}</dd>
+							<dt>{company.title}</dt>
+							<dd>{company.description}</dd>
 						</div>
-						<div class="company-row">
-							<dt>所在地</dt>
-							<dd>埼玉県川口市</dd>
-						</div>
-						<div class="company-row">
-							<dt>事業内容</dt>
-							<dd>金属部品の切削加工<br />試作・小ロット部品、治具の製作</dd>
-						</div>
-						<div class="company-row">
-							<dt>営業時間</dt>
-							<dd>平日 9:00〜17:00<br />土曜・日曜・祝日休業</dd>
-						</div>
+						))}
 					</dl>
 				</div>
 			</div>
