@@ -35,4 +35,4 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps # 通常のFTPの場合は ftp に変更
           local-dir: ./dist/
-          server-dir: /kbzdemo.xsrv.jp/public_html/masago/astro # アップロード先のフォルダパス（末尾に / をつける）
+          server-dir: /kbzdemo.xsrv.jp/public_html/masago/astro/ # アップロード先のフォルダパス（末尾に / をつける）
