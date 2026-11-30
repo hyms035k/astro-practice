@@ -1,0 +1,38 @@
+name: Auto Deploy to Server
+
+on:
+  push:
+    branches:
+      - main # mainブランチにプッシュされたら実行
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. リポジトリのコードを取得
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # 2. Node.jsのセットアップ
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # 3. 依存パッケージのインストールとAstroのビルド
+      - name: Install and Build
+        run: |
+          npm ci
+          npm run build
+
+      # 4. distフォルダの中身だけをサーバーにアップロード
+      - name: Deploy via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps # 通常のFTPの場合は ftp に変更
+          local-dir: ./dist/
+          server-dir: /kbzdemo.xsrv.jp/public_html/masago/astro # アップロード先のフォルダパス（末尾に / をつける）
