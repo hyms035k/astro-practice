@@ -1,0 +1,36 @@
+---
+import { SITE_TITLE } from "../consts";
+
+import "../assets/style.css";
+import machiningImg from "../img/machining.jpg";
+
+// コンポーネント呼び出し
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+
+// ページ側から渡される情報を受け取る
+const { windowTitle, siteDescription } = Astro.props;
+---
+
+<!doctype html>
+<html lang="ja">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{windowTitle}</title>
+		<meta name="description" content={siteDescription} />
+		<link rel="preload" as="image" href={machiningImg.src} />
+	</head>
+	<body id="top">
+		<a class="skip-link" href="#main">本文へ移動</a>
+		<Header siteTitle={SITE_TITLE} />
+
+		<!-- ここに各ページの <main> の中身が自動的に差し込まれる -->
+        <slot />
+
+		<Footer siteTitle={SITE_TITLE} />
+		<script>
+			import "../assets/script.js";
+		</script>
+	</body>
+</html>

@@ -1,0 +1,38 @@
+---
+// 親から渡された「siteTitle」を受け取る
+const { siteTitle } = Astro.props;
+---
+
+<header>
+	<div class="header-inner">
+		<a class="brand" href="#top" aria-label={`${siteTitle} トップ`}>
+            <span class="brand-word" aria-hidden="true">
+                <span>TOWA</span>
+                <span>SEIKO</span>
+            </span>
+            <span class="brand-name">{siteTitle}</span>
+        </a>
+		<button
+			class="menu-toggle"
+			type="button"
+			aria-expanded="false"
+			aria-controls="primary-navigation"
+			aria-label="メニューを開く"
+		>
+			<span class="menu-icon" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+            </span>
+		</button>
+		<nav
+			id="primary-navigation"
+			class="header-nav"
+			aria-label="メインナビゲーション"
+		>
+			<a href="#services">事業内容</a><a href="#about">私たちについて</a>
+            <a href="#news">お知らせ</a>
+            <a class="nav-contact" href="#contact">加工のご相談</a>
+		</nav>
+	</div>
+</header>

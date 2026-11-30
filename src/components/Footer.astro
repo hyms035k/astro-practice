@@ -1,0 +1,33 @@
+---
+// 親から渡された「siteTitle」を受け取る
+const { siteTitle } = Astro.props;
+---
+
+<footer>
+	<div class="container footer-main">
+		<div class="footer-info">
+			<a
+				class="footer-company"
+				href="#top"
+				aria-label={`${siteTitle} トップ`}
+			>
+                <span class="brand-word" aria-hidden="true">
+                    <span>TOWA</span>
+                    <span>SEIKO</span>
+                </span>
+                <span class="footer-company-name">{siteTitle}</span>
+            </a>
+			<address class="footer-address">
+				埼玉県川口市<br />金属部品の切削加工・試作・小ロット製作
+			</address>
+		</div>
+		<nav class="footer-nav" aria-label="フッターナビゲーション">
+			<a href="#services">事業内容</a>
+            <a href="#about">私たちについて</a>
+            <a href="#news">お知らせ</a><a href="#contact">加工のご相談</a>
+		</nav>
+	</div>
+	<div class="container footer-bottom">
+		<small class="copyright">© 2026 TOWA SEIKO CO., LTD.</small>
+	</div>
+</footer>

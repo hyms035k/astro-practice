@@ -1,0 +1,206 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { SITE_TITLE } from "../consts";
+
+import ServiceCard from "../components/ServiceCard.astro";
+import NewsItem from "../components/NewsItem.astro";
+
+
+// ここはサーバー側で動くJavaScriptを書くエリア（フロントマター）
+const siteTitle = Astro.props;
+const siteLabel = "精度で、応える。";
+const siteDescription = "金属部品の切削加工から試作・小ロット製作まで。東和精工の対応加工、会社概要、ご相談方法をご案内します。学習課題用の架空企業サイトです。";
+
+import latheImg from "../img/lathe.jpg";
+
+// お知らせのデータ
+const newsList = [
+  {
+    date: "2026-11-20",
+    displayDate: "2026.11.20",
+    tag: "営業案内",
+    title: "年末年始の休業日について",
+  },
+  {
+    date: "2026-11-12",
+    displayDate: "2026.11.12",
+    tag: "設備情報",
+    title: "立形マシニングセンタを導入しました",
+  },
+  {
+    date: "2026-11-01",
+    displayDate: "2026.11.01",
+    tag: "お知らせ",
+    title: "ホームページをリニューアルしました",
+  },
+];
+
+// 事業内容のデータ
+const services = [
+  {
+    title: "切削加工",
+    description:
+      "マシニングセンタやNC旋盤による金属加工。プレート、シャフト、ブラケットなど、形状に合わせた加工を行います。",
+    detail: "フライス加工・旋盤加工",
+  },
+  {
+    title: "試作・小ロット製作",
+    description:
+      "開発段階での試作品や、少量の部品製作に対応します。数量や納期が決まる前の段階でもご相談いただけます。",
+    detail: "単品からご相談可能",
+  },
+  {
+    title: "治具・補修部品製作",
+    description:
+      "組立や検査に用いる治具、設備の補修部品を製作します。使用環境や取り付け方法を伺い、仕様を確認します。",
+    detail: "位置決め治具・設備用部品",
+  },
+];
+
+---
+
+<Layout
+	windowTitle={`${SITE_TITLE} | ${siteLabel}`}
+	siteDescription={siteDescription}
+>
+	<main id="main">
+		<div class="hero-layout">
+			<div class="hero" aria-hidden="true"></div>
+			<section class="hero-inner" aria-labelledby="hero-title">
+				<div class="hero-text">
+					<h1 id="hero-title">
+						<span>精度で、</span><span class="hero-title-blue">応える。</span>
+					</h1>
+					<div class="hero-description">
+						<p>試作の一個も、現場を支える部品も。</p>
+						<p>
+							図面に込められた意図をくみ取り、<br />必要なかたちを、確かな加工で。<br />東和精工は、金属部品の加工会社です。
+						</p>
+					</div>
+				</div>
+			</section>
+			<section
+				id="news"
+				class="news-section"
+				aria-labelledby="news-heading"
+				aria-roledescription="カルーセル"
+			>
+				<div class="news-content">
+					<div class="news-header">
+						<h2 id="news-heading" class="small-heading">お知らせ</h2>
+					</div>
+					<ul class="news-list" aria-live="off">
+						{newsList.map((news, index) => (
+						<NewsItem {...news} isHidden={index !== 0} />
+						))}
+					</ul>
+				</div>
+			</section>
+		</div>
+		<section
+			id="services"
+			class="services-section"
+			aria-labelledby="services-title"
+		>
+			<div class="container">
+				<div class="services-header">
+					<div>
+						<h2 id="services-title" class="large-heading">
+							その図面を、<br /><span>確かなかたちに。</span>
+						</h2>
+					</div>
+					<p class="section-intro">
+						産業機械の部品から、製造現場で使う治具まで。<br />材質・形状・用途を確認し、材料の手配から加工まで対応します。単品の試作もご相談ください。
+					</p>
+				</div>
+				<div class="services">
+					{services.map((service) => (
+					<ServiceCard {...service} />
+					))}
+				</div>
+				<div class="materials">
+					<strong>主な対応材質</strong>
+					<p>
+						鉄・ステンレス・アルミ・真鍮<br />掲載のない材質や表面処理についても、お問い合わせください。
+					</p>
+				</div>
+			</div>
+		</section>
+		<section id="about" class="about-section" aria-labelledby="about-title">
+			<div class="container">
+				<div class="about-top">
+					<div>
+						<h2 id="about-title" class="about-heading">
+							つくる人の、<br /><span>すぐそばに。</span>
+						</h2>
+					</div>
+					<p class="about-copy">
+						東和精工は、埼玉県川口市の部品加工会社です。お客様の設計・生産担当者と加工条件を確認しながら、産業機械の部品製作を行っています。<br /><br />図面だけでは伝わらない使い方や現場の事情まで。一つひとつ確認することを、ものづくりの出発点にしています。
+					</p>
+				</div>
+				<div class="about-lower">
+					<figure>
+						<div class="about-photo">
+							<img
+								src={latheImg.src}
+								alt="工場内の金属加工用旋盤"
+								width="1000"
+								height="1500"
+								loading="lazy"
+							/>
+						</div>
+					</figure>
+					<dl>
+						<div class="company-row">
+							<dt>会社名</dt>
+							<dd>{siteTitle}</dd>
+						</div>
+						<div class="company-row">
+							<dt>所在地</dt>
+							<dd>埼玉県川口市</dd>
+						</div>
+						<div class="company-row">
+							<dt>事業内容</dt>
+							<dd>金属部品の切削加工<br />試作・小ロット部品、治具の製作</dd>
+						</div>
+						<div class="company-row">
+							<dt>営業時間</dt>
+							<dd>平日 9:00〜17:00<br />土曜・日曜・祝日休業</dd>
+						</div>
+					</dl>
+				</div>
+			</div>
+		</section>
+		<section id="contact" class="contact" aria-labelledby="contact-title">
+			<div class="container contact-grid">
+				<div>
+					<h2 id="contact-title">
+						その図面から、<br /><span>ご相談ください。</span>
+					</h2>
+					<p class="contact-subtitle">加工・お見積もりのご相談</p>
+				</div>
+				<div class="contact-details">
+					<p class="contact-copy">
+						図面、材質、数量、ご希望の納期をお知らせください。内容を確認のうえ、担当者よりご連絡いたします。
+					</p>
+					<a class="button" href="mailto:info@example.com"
+						><span>メールで問い合わせる</span
+						><svg
+							class="mail-icon"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="1.5"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+						>
+							<rect x="3" y="5" width="18" height="14" rx="2" />
+							<path d="m3 6 9 7 9-7" /></svg
+					></a>
+					<p class="contact-note">受付時間：平日 9:00〜17:00</p>
+				</div>
+			</div>
+		</section>
+	</main>
+</Layout>

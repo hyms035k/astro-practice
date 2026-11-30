@@ -1,0 +1,45 @@
+# Step 1：プロジェクトにAstroをインストールする
+
+1. プロジェクトのワークスペース内に管理ファイル(package.json)を作る
+npm init -y
+
+2. Astro本体をインストールする
+npm install astro
+
+3. 起動コマンドを登録する
+作成された package.json を開き、"scripts" の部分を以下のように書き換える。
+"scripts": {
+  "dev": "astro dev",
+  "build": "astro build",
+  "preview": "astro preview"
+},
+
+これで、npm run dev（開発サーバー起動）や npm run build（公開用ファイル生成）が使えるようになる。
+
+
+# Step 2：最初のAstroページを作る
+
+Astroには「src/pages/ フォルダの中に置いたファイルが、そのままWebサイトのページになる」という絶対のルールがある。
+
+1. プロジェクト直下に src フォルダを作り、その中に pages フォルダを作る。
+
+2. src/pages/ の中に index.astro というファイルを作成し、以下のテストコードを書いて保存。
+---
+// ここはサーバー側で動くJavaScriptを書くエリア（フロントマター）
+const title = "Astro学習スタート！";
+---
+
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <h1>{title}</h1>
+    <p>ここから design/index.html を移植していきます。</p>
+  </body>
+</html>
+
+# Step 3: 動作確認をする
+npm run dev

@@ -1,0 +1,9 @@
+---
+const { date, displayDate, tag, title, isHidden } = Astro.props;
+---
+
+<li class="news-item" hidden={isHidden}>
+    <time datetime={date}>{displayDate}</time>
+    <span class="tag">{tag}</span>
+    <p class="news-title">{title}</p>
+</li>

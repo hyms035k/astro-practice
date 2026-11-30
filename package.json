@@ -1,0 +1,26 @@
+{
+  "name": "astro-practice",
+  "version": "1.0.0",
+  "description": "対象期間：2026年11月〜2027年1月 ／ 配布日：2026年11月25日",
+  "main": "index.js",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hammer-kurabiz/astro-practice.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/hammer-kurabiz/astro-practice/issues"
+  },
+  "homepage": "https://github.com/hammer-kurabiz/astro-practice#readme",
+  "dependencies": {
+    "astro": "^7.4.13"
+  }
+}

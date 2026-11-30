@@ -1,0 +1,1 @@
+export const SITE_TITLE = "東和精工株式会社";
