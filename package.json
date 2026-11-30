@@ -10,16 +10,16 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/hammer-kurabiz/astro-practice.git"
+    "url": "git+https://github.com/hyms035k/astro-practice.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "bugs": {
-    "url": "https://github.com/hammer-kurabiz/astro-practice/issues"
+    "url": "https://github.com/hyms035k/astro-practice/issues"
   },
-  "homepage": "https://github.com/hammer-kurabiz/astro-practice#readme",
+  "homepage": "https://github.com/hyms035k/astro-practice#readme",
   "dependencies": {
     "astro": "^7.4.13"
   }
