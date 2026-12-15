@@ -3,7 +3,8 @@ name: Auto Deploy to Server
 on:
   push:
     branches:
-      - main # mainブランチにプッシュされたら実行repository_dispatch:
+      - main # mainブランチにプッシュされたら実行
+  repository_dispatch:
     types: [microcms-webhook] # microCMSで記事を公開・更新したときにも実行！
 
 jobs:
