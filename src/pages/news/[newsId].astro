@@ -1,0 +1,200 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { SITE_TITLE } from "../../consts";
+import { getNews, getNewsDetail } from "../../library/microcms";
+
+// 1. ビルド時に生成すべき全記事のパス（URL）をmicroCMSから取得してAstroに教える
+export async function getStaticPaths() {
+  const response = await getNews({ fields: ["id"], limit: 100 });
+  return response.contents.map((content) => ({
+    params: {
+      newsId: content.id,
+    },
+  }));
+}
+
+// 2. URLの [newsId] 部分を受け取り、その1件のデータを取得する
+const { newsId } = Astro.params;
+const pageId = 'news';
+const news = await getNewsDetail(newsId as string);
+
+// 日付フォーマット（NewsItem.astro と統一）
+const formattedDate = new Date(news.publishedAt!)
+  .toLocaleDateString("ja-JP", {
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  })
+  .replaceAll("/", ".");
+---
+
+<Layout
+  pageId={pageId}
+  windowTitle={`${news.title} | お知らせ | ${SITE_TITLE}`}
+  siteDescription={`${SITE_TITLE}のお知らせ「${news.title}」の詳細ページです。`}
+>
+  <main id="main" class="news-detail-page">
+    <article class="container news-detail-container">
+      <header class="news-detail-header">
+        <div class="news-detail-meta">
+          <time datetime={news.publishedAt}>{formattedDate}</time>
+          {
+            news.category && news.category.length > 0 && (
+              <span class="news-detail-tag">{news.category[0]}</span>
+            )
+          }
+        </div>
+        <h1 class="news-detail-title">{news.title}</h1>
+      </header>
+
+      {/* 3. リッチエディタ（HTML形式）の本文をそのままHTMLとして出力 */}
+      <div class="news-detail-body" set:html={news.content} />
+
+      <div class="news-detail-footer">
+        <a href={`${import.meta.env.BASE_URL}/#news`} class="news-back-link">
+          ← お知らせ一覧へ戻る
+        </a>
+      </div>
+    </article>
+  </main>
+</Layout>
+
+<style>
+  /* 記事詳細ページ全体の背景と固定ヘッダー分の余白 */
+  .news-detail-page {
+    background: var(--paper);
+    color: var(--ink);
+    padding-block: 180px 112px;
+    min-height: 80svh;
+  }
+
+  /* 読みやすい記事幅（最大840px）に中央寄せ */
+  .news-detail-container {
+    max-width: 840px;
+    background: #fff;
+    padding: 56px 64px;
+    border-radius: 3px;
+    border: 1px solid var(--line);
+  }
+
+  .news-detail-header {
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .news-detail-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .news-detail-meta time {
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .news-detail-tag {
+    padding: 2px 10px;
+    background: var(--paper);
+    border-radius: 3px;
+    color: #476f9c;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  /* グローバルの巨大 h1 を上書きして適切なサイズに */
+  .news-detail-title {
+    font-size: clamp(24px, 3vw, 34px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  /* リッチエディタ（set:html）内の要素デザイン */
+  .news-detail-body {
+    padding-block: 40px;
+    font-size: 16px;
+    line-height: 2;
+    color: var(--ink);
+  }
+
+  .news-detail-body :global(h2) {
+    font-size: 22px;
+    font-weight: 700;
+    margin-top: 48px;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+    letter-spacing: -0.02em;
+  }
+
+  .news-detail-body :global(h3) {
+    font-size: 19px;
+    font-weight: 700;
+    margin-top: 32px;
+    margin-bottom: 12px;
+  }
+
+  .news-detail-body :global(p + p) {
+    margin-top: 24px;
+  }
+
+  .news-detail-body :global(ul),
+  .news-detail-body :global(ol) {
+    margin-block: 24px;
+    padding-left: 24px;
+  }
+
+  .news-detail-body :global(a) {
+    color: #476f9c;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .news-detail-body :global(img) {
+    margin-block: 32px;
+    border-radius: 3px;
+  }
+
+  .news-detail-footer {
+    padding-top: 32px;
+    border-top: 1px solid var(--line);
+  }
+
+  .news-back-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 12px 24px;
+    border: 1px solid #476f9c;
+    border-radius: 3px;
+    color: #476f9c;
+    font-size: 14px;
+    font-weight: 600;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  .news-back-link:hover {
+    background: #476f9c;
+    color: #fff;
+    text-decoration: none;
+  }
+
+  @media (max-width: 768px) {
+    .news-detail-page {
+      padding-block: 128px 64px;
+    }
+
+    .news-detail-container {
+      padding: 32px 24px;
+    }
+
+    .news-detail-body {
+      padding-block: 32px;
+      font-size: 15px;
+    }
+  }
+</style>

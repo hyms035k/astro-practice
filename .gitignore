@@ -3,3 +3,4 @@ design/
 .astro/
 .history/
 dist/
+.env

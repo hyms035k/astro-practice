@@ -9,32 +9,18 @@ import MyImage from "../components/MyImage.astro";
 
 // ここはサーバー側で動くJavaScriptを書くエリア（フロントマター）
 const siteTitle = Astro.props;
+const pageId = 'top';
 const siteLabel = "精度で、応える。";
 const siteDescription = "金属部品の切削加工から試作・小ロット製作まで。東和精工の対応加工、会社概要、ご相談方法をご案内します。学習課題用の架空企業サイトです。";
 
 import latheImg from "../img/lathe.jpg";
 
-// お知らせのデータ
-const newsList = [
-  {
-    date: "2026-11-20",
-    displayDate: "2026.11.20",
-    tag: "営業案内",
-    title: "年末年始の休業日について",
-  },
-  {
-    date: "2026-11-12",
-    displayDate: "2026.11.12",
-    tag: "設備情報",
-    title: "立形マシニングセンタを導入しました",
-  },
-  {
-    date: "2026-11-01",
-    displayDate: "2026.11.01",
-    tag: "お知らせ",
-    title: "ホームページをリニューアルしました",
-  },
-];
+// お知らせ、会社概要のデータ
+import { getNews, getCompanyInfo } from "../library/microcms";
+
+// microCMSからお知らせ一覧を取得（最新5件を取得する例）
+const response = await getNews({ limit:5 });
+const newsList = response.contents;
 
 // 事業内容のデータ
 const services = [
@@ -58,7 +44,8 @@ const services = [
   },
 ];
 
-// 事業内容のデータ
+// 会社概要のデータ
+/*
 const company = [
   {
     title: "会社名",
@@ -77,10 +64,15 @@ const company = [
     description: "平日 9:00〜17:00<br>土曜・日曜・祝日休業"
   }
 ];
+*/
+// 会社概要を取得（オブジェクト形式なので .contents は不要でそのまま中身が取れる）
+const companyInfo = await getCompanyInfo();
+const company = companyInfo.contents[0]?.list ?? [];
 
 ---
 
 <Layout
+	pageId={pageId}
 	windowTitle={`${SITE_TITLE} | ${siteLabel}`}
 	siteDescription={siteDescription}
 >
@@ -166,10 +158,10 @@ const company = [
 						</div>
 					</figure>
 					<dl>
-						{company.map((company) => (
+						{company.map((item) => (
 						<div class="company-row">
-							<dt>{company.title}</dt>
-							<dd>{company.description}</dd>
+							<dt>{item.title}</dt>
+							<dd>{item.discription}</dd>
 						</div>
 						))}
 					</dl>

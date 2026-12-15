@@ -1,9 +1,18 @@
 ---
-const { date, displayDate, tag, title, isHidden } = Astro.props;
+const { id, publishedAt, category, title, isHidden } = Astro.props;
 ---
 
 <li class="news-item" hidden={isHidden}>
-    <time datetime={date}>{displayDate}</time>
-    <span class="tag">{tag}</span>
-    <p class="news-title">{title}</p>
+    <time datetime={publishedAt}>
+        {new Date(publishedAt!).toLocaleDateString("ja-JP", {
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit",
+        }).replaceAll("/", ".")}
+    </time>
+    {/* カテゴリが設定されている場合のみ表示 */}
+    {category && category.length > 0 && (
+        <span class="tag">{category[0]}</span>
+    )}
+    <a href={`${import.meta.env.BASE_URL}/news/${id}`} class="news-title">{title}</a>
 </li>

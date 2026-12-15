@@ -21,6 +21,7 @@
   },
   "homepage": "https://github.com/hyms035k/astro-practice#readme",
   "dependencies": {
-    "astro": "^7.4.13"
+    "astro": "^7.4.13",
+    "microcms-js-sdk": "^3.6.0"
   }
 }

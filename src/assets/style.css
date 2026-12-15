@@ -53,34 +53,35 @@ img {
   max-width: 1280px;
   margin-inline: auto;
 }
-header {
+header.menu-ready {
   position: fixed;
   top: 0;
   z-index: 20;
   width: 100%;
   color: #fff;
+  background: rgba(18, 36, 50, 0.96);
   transition: background-color 0.25s ease;
 }
-header.menu-open {
+body#top header.menu-ready:not(.is-scrolled):not(.menu-open) {
+  background-color: transparent;
+}
+header.menu-ready.menu-open {
   background: rgba(18, 36, 50, 0.98);
 }
-header.is-scrolled {
-  background: rgba(18, 36, 50, 0.96);
-}
-header a {
+header.menu-ready a {
   transition:
     color 0.2s ease,
     background-color 0.2s ease,
     opacity 0.2s ease,
     transform 0.2s ease;
 }
-header a:hover {
+header.menu-ready a:hover {
   text-decoration: none;
 }
-header .brand:hover {
+header.menu-ready .brand:hover {
   opacity: 0.7;
 }
-header nav a:not(.nav-contact):hover {
+header.menu-ready nav a:not(.nav-contact):hover {
   color: var(--blue);
 }
 .header-inner {

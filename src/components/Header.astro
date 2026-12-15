@@ -5,7 +5,7 @@ const { siteTitle } = Astro.props;
 
 <header>
 	<div class="header-inner">
-		<a class="brand" href="#top" aria-label={`${siteTitle} トップ`}>
+		<a class="brand" href={import.meta.env.BASE_URL} aria-label={`${siteTitle} トップ`}>
             <span class="brand-word" aria-hidden="true">
                 <span>TOWA</span>
                 <span>SEIKO</span>

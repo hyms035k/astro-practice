@@ -3,7 +3,8 @@ name: Auto Deploy to Server
 on:
   push:
     branches:
-      - main # mainブランチにプッシュされたら実行
+      - main # mainブランチにプッシュされたら実行repository_dispatch:
+    types: [microcms-webhook] # microCMSで記事を公開・更新したときにも実行！
 
 jobs:
   build-and-deploy:
@@ -22,6 +23,9 @@ jobs:
 
       # 3. 依存パッケージのインストールとAstroのビルド
       - name: Install and Build
+        env:
+          MICROCMS_SERVICE_DOMAIN: ${{ secrets.MICROCMS_SERVICE_DOMAIN }}
+          MICROCMS_API_KEY: ${{ secrets.MICROCMS_API_KEY }}
         run: |
           npm ci
           npm run build
